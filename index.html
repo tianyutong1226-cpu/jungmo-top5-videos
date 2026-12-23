@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOP 5 인기 영상</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: linear-gradient(160deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    color: #fff;
+    padding: 24px 16px 60px;
+  }
+  .container { max-width: 860px; margin: 0 auto; }
+  header { text-align: center; padding: 24px 0 32px; }
+  header h1 {
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: 800;
+    background: linear-gradient(90deg, #ff6b9d, #ffd93d, #6bcbff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.04em;
+  }
+  header p { color: rgba(255,255,255,0.55); margin-top: 10px; font-size: 0.95rem; }
+  .card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+    backdrop-filter: blur(6px);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px 14px;
+  }
+  .badge {
+    flex-shrink: 0;
+    width: 54px; height: 54px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1.25rem;
+    color: #1a1a2e;
+    background: linear-gradient(135deg, #ffd93d, #ff9f43);
+  }
+  .badge.gold   { background: linear-gradient(135deg, #ffd700, #ff9f43); }
+  .badge.silver { background: linear-gradient(135deg, #e8e8e8, #b0b0b0); color: #333; }
+  .badge.bronze { background: linear-gradient(135deg, #e0a06a, #b87333); color: #fff; }
+  .badge.plain  { background: linear-gradient(135deg, #6bcbff, #4d7cff); color: #fff; }
+  .card-title h2 { font-size: 1.1rem; font-weight: 700; line-height: 1.4; }
+  .card-title .event { color: #6bcbff; font-size: 0.85rem; margin-top: 4px; font-weight: 600; }
+  .card video {
+    display: block;
+    width: 100%;
+    background: #000;
+    max-height: 78vh;
+  }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    padding: 14px 20px 18px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    background: rgba(0,0,0,0.18);
+  }
+  .stat { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; color: rgba(255,255,255,0.85); }
+  .stat .icon { font-size: 1rem; }
+  .stat b { font-weight: 700; }
+  .closing {
+    text-align: center;
+    padding: 26px 20px;
+    margin-top: 4px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.10);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+    backdrop-filter: blur(6px);
+  }
+  .closing p {
+    color: rgba(255,255,255,0.92);
+    font-size: 0.98rem;
+    line-height: 1.8;
+    white-space: pre-line;
+  }
+  footer { text-align: center; color: rgba(255,255,255,0.35); font-size: 0.8rem; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>TOP 5 인기 영상</h1>
+    <p>좋아요 순위 · 재생은 화면을 눌러주세요</p>
+  </header>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="badge gold">1</div>
+      <div class="card-title">
+        <h2>한국 대학원생 중국어 실력 테스트</h2>
+        <div class="event">261129 홍콩 KMS 대면 팬싸</div>
+      </div>
+    </div>
+    <video controls preload="metadata" playsinline src="Top1.mp4"></video>
+    <div class="stats">
+      <span class="stat"><span class="icon">❤️</span>좋아요 <b>8,235</b></span>
+      <span class="stat"><span class="icon">🔖</span>북마크 <b>269</b></span>
+      <span class="stat"><span class="icon">💬</span>댓글 <b>129</b></span>
+      <span class="stat"><span class="icon">🔁</span>리포스트 <b>820</b></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="badge plain">2</div>
+      <div class="card-title">
+        <h2>남자병 걸릴 일 1도 없음</h2>
+        <div class="event">261010 sonorous 컴백 미니 팬미팅 챌린지</div>
+      </div>
+    </div>
+    <video controls preload="metadata" playsinline src="Top2.mp4"></video>
+    <div class="stats">
+      <span class="stat"><span class="icon">❤️</span>좋아요 <b>1,048</b></span>
+      <span class="stat"><span class="icon">🔖</span>북마크 <b>72</b></span>
+      <span class="stat"><span class="icon">💬</span>댓글 <b>18</b></span>
+      <span class="stat"><span class="icon">🔁</span>리포스트 <b>168</b></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="badge plain">3</div>
+      <div class="card-title">
+        <h2>세상에서 boompala 제일 귀엽게 추는 아기 벨루가</h2>
+        <div class="event">260701 hellolive 영통 팬싸 챌린지</div>
+      </div>
+    </div>
+    <video controls preload="metadata" playsinline src="Top3.mp4"></video>
+    <div class="stats">
+      <span class="stat"><span class="icon">❤️</span>좋아요 <b>764</b></span>
+      <span class="stat"><span class="icon">🔖</span>북마크 <b>47</b></span>
+      <span class="stat"><span class="icon">💬</span>댓글 <b>10</b></span>
+      <span class="stat"><span class="icon">🔁</span>리포스트 <b>51</b></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="badge plain">4</div>
+      <div class="card-title">
+        <h2>딱 세 마디 듣고 최애 됨</h2>
+        <div class="event">260615 musickorea 대면 팬싸</div>
+      </div>
+    </div>
+    <video controls preload="metadata" playsinline src="Top4.mp4"></video>
+    <div class="stats">
+      <span class="stat"><span class="icon">❤️</span>좋아요 <b>438</b></span>
+      <span class="stat"><span class="icon">🔖</span>북마크 <b>34</b></span>
+      <span class="stat"><span class="icon">💬</span>댓글 <b>7</b></span>
+      <span class="stat"><span class="icon">🔁</span>리포스트 <b>93</b></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="badge plain">5</div>
+      <div class="card-title">
+        <h2>아니 어르신 좀만 기다려 주라고요</h2>
+        <div class="event">261114 서울 콘서트 하이바이</div>
+      </div>
+    </div>
+    <video controls preload="metadata" playsinline src="Top5.mp4"></video>
+    <div class="stats">
+      <span class="stat"><span class="icon">❤️</span>좋아요 <b>369</b></span>
+      <span class="stat"><span class="icon">🔖</span>북마크 <b>15</b></span>
+      <span class="stat"><span class="icon">💬</span>댓글 <b>7</b></span>
+      <span class="stat"><span class="icon">🔁</span>리포스트 <b>69</b></span>
+    </div>
+  </div>
+
+  <div class="closing">
+    <p>올해도 정모의 다양한 모습을 담을 수 있어서 너무 좋았어🤍
+부담 갖지 말고 그냥 정모답게 있으면 돼. 어떤 모습의 정모든 우리는 다 좋아하니까!</p>
+  </div>
+
+  <footer>TOP 5 · 좋아요 기준 정렬</footer>
+</div>
+</body>
+</html>
